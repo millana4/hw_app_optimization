@@ -1,21 +1,24 @@
 import requests
 
+@profile
 def get_text(url):
     response = requests.get(url)
     return response.text
 
-def count_word_frequencies(url, word):
-    text = get_text(url)
-    words = text.split()
+@profile
+def count_word_frequencies(text, word):
     count = 0
-    for w in words:
+    for w in text.split():
         if w == word:
             count += 1
     return count
 
+@profile
 def main():
     words_file = "words.txt"
     url = "https://eng.mipt.ru/why-mipt/"
+
+    text = get_text(url)
 
     words_to_count = []
     with open(words_file, 'r') as file:
@@ -26,8 +29,8 @@ def main():
 
     frequencies = {}
     for word in words_to_count:
-        frequencies[word] = count_word_frequencies(url, word)
-    
+        frequencies[word] = count_word_frequencies(text, word)
+
     print(frequencies)
 
 if __name__ == "__main__":
